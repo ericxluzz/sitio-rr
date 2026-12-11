@@ -247,11 +247,15 @@ function voltarFixa() {
 }
 
 // Abre a medição que veio no link; ela passa a ser a fixa deste aparelho.
+// O link continua na barra de endereço: assim ele não se perde ao copiar o endereço
+// ou ao passar do navegador do WhatsApp para o Chrome.
 function abrirLink() {
   const recebida = doLink(window.location.hash);
   if (!recebida) return false;
-  window.history.replaceState(null, '', base());
   gravar('medicao-fixa', recebida);
+  // Recarregar a mesma página não desfaz o que a pessoa ajustou depois.
+  if (ler('link-aberto', '') === window.location.hash && ler('medicao', null)?.terreno?.length) return false;
+  gravar('link-aberto', window.location.hash);
   carregar(recebida);
   guardar();
   return true;

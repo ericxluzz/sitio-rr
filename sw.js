@@ -1,5 +1,5 @@
 // Guarda o próprio app para abrir com internet fraca. Fotos de satélite não são guardadas aqui.
-const CACHE = 'sitio-rr-v15';
+const CACHE = 'sitio-rr-v16';
 const ARQUIVOS = [
   './', 'app.js', 'mapa.js', 'medidas.js', 'ui.js', 'link.js', 'cobertura.js',
   'ds/fonts.css', 'ds/colors.css', 'ds/radius.css', 'ds/spacing.css', 'ds/typography.css', 'ds/sizes.css',
