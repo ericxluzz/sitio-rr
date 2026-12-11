@@ -97,7 +97,7 @@ export async function criarMapa(elemento, token, { imagem, aoRecusarToken } = {}
     },
     aoClicar: (fn) => mapa.on('click', (e) => fn([e.lngLat.lng, e.lngLat.lat])),
     enquadrar: ([oeste, sul, leste, norte]) => mapa.fitBounds([[oeste, sul], [leste, norte]], {
-      padding: { top: 28, left: 28, right: 28, bottom: 56 }, maxZoom: 17, duration: 0,
+      padding: { top: 72, left: 28, right: 28, bottom: 56 }, maxZoom: 17, duration: 0,
     }),
     visao: () => ({ center: mapa.getCenter(), zoom: mapa.getZoom() }),
     ir: (visao) => mapa.jumpTo(visao),
